@@ -26,6 +26,16 @@ Before you begin, ensure you have the following installed:
 
 ---
 
+## 🔑 Environment Variables
+Create a `.env.local` file in the root directory:
+
+```env
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/
+AUTH_SECRET=your_auth_secret_key
+```
+
+---
+
 ## 🛠️ Installation
 
 1. Clone the repository:  
