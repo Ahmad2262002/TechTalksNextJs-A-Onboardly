@@ -13,6 +13,7 @@
     },
     "dependencies": {
         "@auth/mongodb-adapter": "^3.11.1",
+        "class-variance-authority": "^0.7.1",
         "mongodb": "^6.21.0",
         "mongoose": "^9.1.5",
         "next": "16.1.4",
