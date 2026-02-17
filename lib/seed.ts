@@ -2,11 +2,11 @@ import User from '../models/User';
 import Company from '../models/Company';
 import Experience from '../models/Experience';
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-import path from 'path';
+// import dotenv from 'dotenv';
+// import path from 'path';
 
-// Load environment variables from .env.local
-dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
+// // Load environment variables from .env.local
+// dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
 
 const SEED_DATA = {
     companies: [
@@ -67,7 +67,7 @@ const SEED_DATA = {
             type: 'Struggle',
             content: 'The first sprint was overwhelming with too many new terms.',
             expectation: 'Gradual introduction to terms.',
-            tags: ['sprint', 'jargon'],
+            tags: ['sprint', 'jargon', 'documentation'],
             timePeriod: 'Month 1',
             helpfulCount: 3,
             isAnonymous: false,
