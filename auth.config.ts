@@ -19,6 +19,8 @@ export const authConfig = {
                 session.user.id = token.sub;
                 // @ts-ignore // specific type extension needed for next-auth
                 session.user.role = token.role;
+                // @ts-ignore
+                session.user.companyId = token.companyId;
             }
             return session;
         },
@@ -27,6 +29,8 @@ export const authConfig = {
                 token.sub = user.id;
                 // @ts-ignore
                 token.role = user.role;
+                // @ts-ignore
+                token.companyId = user.companyId;
             }
             return token;
         },

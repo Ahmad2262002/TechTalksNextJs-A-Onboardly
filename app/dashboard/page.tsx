@@ -118,12 +118,14 @@ async function UserStats() {
                     value={statsData.experiencesCount}
                     description="Shared so far"
                     icon={<LayoutDashboard className="w-5 h-5" />}
+                    href="/share"
                 />
                 <StatCard
                     title="Helpful Votes"
                     value={statsData.helpfulVotes}
                     description="Total received"
                     icon={<ThumbsUp className="w-5 h-5" />}
+                    href="/feed"
                 />
                 <StatCard
                     title="Join Date"
@@ -136,6 +138,7 @@ async function UserStats() {
                     value={`${statsData.activityStreak} days`}
                     description="Consecutive days"
                     icon={<TrendingUp className="w-5 h-5" />}
+                    href="/insights"
                 />
             </div>
         );
@@ -199,7 +202,7 @@ async function RecentExperiences() {
                         Share your first onboarding experience to start tracking your journey.
                     </p>
                     <Link
-                        href="/experiences/new"
+                        href="/share"
                         className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-zinc-900 rounded-lg text-sm font-medium hover:opacity-90 transition"
                     >
                         <Plus className="w-4 h-4" />
@@ -229,12 +232,15 @@ async function RecentExperiences() {
     }
 }
 
+import Navbar from "@/components/Navbar";
+
 export default async function DashboardPage() {
     const session = await auth();
 
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-black p-8 font-sans">
-            <div className="max-w-7xl mx-auto">
+        <div className="min-h-screen bg-zinc-50 dark:bg-black font-sans">
+            <Navbar />
+            <div className="p-8 max-w-7xl mx-auto">
                 <header className="flex justify-between items-center mb-12">
                     <div>
                         <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
@@ -244,16 +250,6 @@ export default async function DashboardPage() {
                             Welcome back, {session?.user?.name || session?.user?.email}
                         </p>
                     </div>
-                    <form
-                        action={async () => {
-                            "use server";
-                            await signOut({ redirectTo: "/" });
-                        }}
-                    >
-                        <button className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition">
-                            Sign Out
-                        </button>
-                    </form>
                 </header>
 
                 <Suspense fallback={

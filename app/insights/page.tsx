@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import type { InsightsResponse, TimePeriod } from '@/lib/types/insights';
 import StatCard from '@/components/statCard';
 import {
@@ -75,6 +76,12 @@ export default function InsightsPage() {
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-black">
       <div className="mx-auto max-w-6xl px-6 py-10">
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors mb-6"
+        >
+          &larr; Back to Dashboard
+        </Link>
         <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">

@@ -27,10 +27,13 @@ export default function ExperienceRow({ experience }: ExperienceRowProps) {
     };
 
     return (
-        <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800 last:border-0 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors rounded-lg">
+        <Link
+            href={`/experiences/${experience._id}`}
+            className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800 last:border-0 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors rounded-lg group"
+        >
             <div className="flex-1 min-w-0 pr-4">
                 <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                    <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                         {experience.title}
                     </h3>
                     <span
@@ -54,10 +57,10 @@ export default function ExperienceRow({ experience }: ExperienceRowProps) {
                 </div>
             </div>
 
-            <div className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 text-sm">
+            <div className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 text-sm group-hover:text-zinc-900 dark:group-hover:text-zinc-200 transition-colors">
                 <ThumbsUp className="w-4 h-4" />
                 <span>{experience.helpfulCount}</span>
             </div>
-        </div>
+        </Link>
     );
 }

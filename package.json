@@ -15,9 +15,9 @@
         "@auth/mongodb-adapter": "^3.11.1",
         "@radix-ui/react-dialog": "^1.1.15",
         "class-variance-authority": "^0.7.1",
+        "date-fns": "^4.1.0",
         "lucide-react": "^0.564.0",
-        "class-variance-authority": "^0.7.1",
-        "mongodb": "^6.21.0",
+        "mongodb": "^6.13.0",
         "mongoose": "^9.1.5",
         "next": "^16.1.6",
         "next-auth": "^5.0.0-beta.30",
@@ -25,6 +25,7 @@
         "react": "19.2.3",
         "react-dom": "19.2.3",
         "react-hot-toast": "^2.6.0",
+        "recharts": "^3.7.0",
         "zod": "^4.3.6"
     },
     "devDependencies": {
